@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O código não envia nada; esta política ainda impede a página de se conectar a servidores -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>SIRA – Leitor de cartões</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20" stroke="#fff" stroke-width="3.4" stroke-dasharray="100 26" stroke-dashoffset="-10"/><path d="m14 25 8 8 21-23" stroke="currentColor" stroke-width="5"/></svg><h1>Leitor de cartões <small>SIRA</small></h1></div>
+    <p id="ligacao" class="ligacao" role="status"></p>
+  </header>
+
+  <main>
+    <section aria-label="Ler cartões" class="ler">
+      <div id="visor" class="visor" hidden>
+        <video id="video" playsinline muted></video>
+        <canvas id="contorno" aria-hidden="true"></canvas>
+      </div>
+      <p id="aviso" class="aviso" role="status">Deixe o cartão inteiro na imagem, com os quatro quadrados pretos aparecendo.</p>
+      <div class="acoes">
+        <button type="button" id="camera" class="botao">Abrir câmera</button>
+        <button type="button" id="fotos" class="botao contorno">Escolher fotos</button>
+        <input type="file" id="arquivos" accept="image/*" multiple hidden>
+      </div>
+    </section>
+
+    <section aria-labelledby="lidos-titulo" class="lidos">
+      <h2 id="lidos-titulo">Nenhum cartão lido</h2>
+      <p id="proximo" class="dica"></p>
+      <ul id="lista" class="lista"></ul>
+      <div class="acoes" id="acoes-lista" hidden>
+        <button type="button" id="copiar" class="botao contorno">Copiar respostas</button>
+        <button type="button" id="apagar" class="botao link">Apagar leituras</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">As fotos ficam só neste aparelho e somem ao fechar a página. Protótipo acadêmico com dados fictícios.</footer>
+
+  <dialog id="caixa" class="caixa" aria-labelledby="caixa-titulo">
+    <div class="caixa-topo">
+      <div><h2 id="caixa-titulo">Conferir respostas</h2><p id="caixa-resumo" class="dica"></p></div>
+      <button type="button" id="fechar" class="botao link">Fechar</button>
+    </div>
+    <div id="caixa-corpo" class="caixa-corpo"></div>
+    <div class="caixa-pe acoes">
+      <button type="button" id="confirmar" class="botao">Confirmar</button>
+      <button type="button" id="descartar" class="botao link">Descartar e ler de novo</button>
+    </div>
+  </dialog>
+
+  <script src="modelo.js"></script>
+  <script src="tela.js"></script>
+</body>
+</html>

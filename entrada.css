@@ -1,0 +1,12 @@
+/* Mesma identidade do SIRA: petróleo, traço reto, título leve. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 32px 24px; color: #cfe0e4; background: #0d3b48; font: 18px/1.45 'Source Sans 3', 'Segoe UI', Roboto, Arial, sans-serif; }
+main { width: 100%; max-width: 460px; margin: auto; }
+svg { display: block; color: #6fd3bf; }
+h1 { margin: 18px 0 0; color: #fff; font-size: 3.6rem; font-weight: 300; line-height: 1.1; }
+p { margin: 6px 0 0; }
+.estado { margin-top: 34px; color: #fff; }
+a { display: inline-block; margin-top: 14px; padding: 13px 26px; color: #0d3b48; background: #fff; font-weight: 600; text-decoration: none; }
+a:hover { background: #dbe6e9; }
+a:focus-visible { outline: 3px solid #6fd3bf; outline-offset: 3px; }
+footer { width: 100%; max-width: 460px; margin: 0 auto; font-size: .92rem; }
